@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="title">Future of <br><span class="text-gradient">Crop Protection</span></h1>
+        <p class="subtitle">
+            Harness the power of Advanced Neural Networks to diagnose plant diseases with surgical precision. 
+            Empowering the next generation of precision farming.
+        </p>
+        <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="{{ url_for('recognition') }}" class="btn btn-primary">
+                <i class="fa-solid fa-microscope"></i> Start Diagnostic Scan
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline">
+                Explore Technology
+            </a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-image-wrapper">
+            <!-- Using the high-tech generated image for a premium look -->
+            <img src="{{ url_for('static', filename='images/hero_plant_scan.png') }}" alt="Plant Scan Visual">
+        </div>
+        <div style="position: absolute; top: 10%; right: 10%; background: var(--glass-bg); padding: 1rem; border-radius: 12px; border: 1px solid var(--primary-neon); backdrop-filter: blur(5px); animation: float 6s ease-in-out infinite;">
+            <i class="fa-solid fa-shield-virus" style="color: var(--primary-neon); font-size: 1.5rem;"></i>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 10rem; text-align: center;">
+    <h2 class="syne" style="font-size: 3rem; margin-bottom: 1rem;">Protocol <span class="text-gradient">Capabilities</span></h2>
+    <p class="subtitle" style="margin: 0 auto;">Our system is engineered for industrial-grade performance and reliability.</p>
+</div>
+
+<div class="grid-3">
+    <div class="glass-card">
+        <div style="width: 50px; height: 50px; background: var(--primary-glow); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-dna" style="color: var(--primary-neon); font-size: 1.2rem;"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem; color: var(--text-main);">Neural Precision</h3>
+        <p style="color: var(--text-dim);">Utilizing a Hybrid ResNet-DenseNet architecture optimized for leaf venation pattern analysis.</p>
+    </div>
+    <div class="glass-card">
+        <div style="width: 50px; height: 50px; background: var(--secondary-glow); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-bolt" style="color: var(--secondary-neon); font-size: 1.2rem;"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem; color: var(--text-main);">Sub-Second Latency</h3>
+        <p style="color: var(--text-dim);">Real-time inference processing powered by TorchScript for immediate field diagnostics.</p>
+    </div>
+    <div class="glass-card">
+        <div style="width: 50px; height: 50px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-leaf" style="color: var(--text-main); font-size: 1.2rem;"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem; color: var(--text-main);">38+ Class Support</h3>
+        <p style="color: var(--text-dim);">Comprehensive detection across a wide variety of fruit, vegetable, and grain crops.</p>
+    </div>
+</div>
+
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+</style>
+{% endblock %}

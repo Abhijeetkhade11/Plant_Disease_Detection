@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="scanner-zone">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <h1 class="syne" style="font-size: 3.5rem; margin-bottom: 1rem;">Pathology <span class="text-gradient">Scanner</span></h1>
+        <p class="subtitle" style="margin: 0 auto;">Initialize a diagnostic sweep by uploading a high-resolution leaf specimen.</p>
+    </div>
+
+    <div class="glass-card" style="position: relative; overflow: hidden;">
+        <div id="scan-line" class="scan-line"></div>
+        
+        <div class="upload-wrapper" id="upload-wrapper">
+            <label for="file-upload" class="upload-zone" id="drop-zone">
+                <i class="fa-solid fa-atom"></i>
+                <h3 class="syne" style="margin-bottom: 0.5rem;">Awaiting Specimen...</h3>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">Drag & drop or click to initialize uplink</p>
+                <span class="btn btn-primary">Select File</span>
+                <input type="file" id="file-upload" accept="image/jpeg, image/png, image/jpg">
+            </label>
+        </div>
+
+        <div id="preview-container" style="display: none; text-align: center; margin-top: 2rem;">
+            <div style="position: relative; display: inline-block;">
+                <img id="preview-image" src="" alt="Specimen Preview" style="max-width: 100%; max-height: 400px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                <div style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; color: var(--primary-neon);">
+                    RAW_DATA_INPUT
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button id="predict-btn" class="btn btn-primary" style="width: 100%; max-width: 300px;">
+                    <i class="fa-solid fa-microchip"></i> Execute Analysis
+                </button>
+            </div>
+        </div>
+
+        <!-- Terminal Loader -->
+        <div id="terminal-loader" class="terminal-loader">
+            <div style="color: var(--primary-neon); margin-bottom: 0.5rem;">> [SYSTEM] Initializing pathology sweep...</div>
+            <div id="terminal-output" style="color: var(--text-dim); font-size: 0.9rem;"></div>
+            <div style="width: 100%; height: 4px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-top: 1rem; overflow: hidden;">
+                <div id="terminal-progress" style="width: 0%; height: 100%; background: var(--primary-neon); box-shadow: 0 0 10px var(--primary-neon); transition: width 0.3s ease;"></div>
+            </div>
+        </div>
+
+        <!-- Result Display -->
+        <div id="result-box" class="result-display">
+            <div class="glass-card diagnosis-report">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <div>
+                        <span style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: var(--text-dim);">Diagnosis Result:</span>
+                        <h2 id="result-text" class="prediction-text">Healthy</h2>
+                    </div>
+                    <div id="status-badge" style="background: var(--primary-glow); color: var(--primary-neon); padding: 6px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--primary-neon);">
+                        POSITIVE_MATCH
+                    </div>
+                </div>
+
+                <div id="solution-container" style="display: none; border-top: 1px solid var(--glass-border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                    <h4 class="syne" style="margin-bottom: 1rem; color: var(--secondary-neon);"><i class="fa-solid fa-kit-medical" style="margin-right: 10px;"></i>Recommended Treatment Protocol</h4>
+                    <p id="solution-text" style="color: var(--text-dim); font-size: 1rem; white-space: pre-wrap; line-height: 1.7;"></p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; justify-content: center;">
+                <button onclick="location.reload()" class="btn btn-outline" style="font-size: 0.9rem;">
+                    <i class="fa-solid fa-rotate-right"></i> Run New Session
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
